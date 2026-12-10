@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipperHub — your Flipper Zero apps, in the browser</title>
+<meta name="description" content="Add .fap files, update them in one click, and manage your Flipper Zero SD card from the browser.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a00'/%3E%3Cpath d='M11 9v14M21 9H14' stroke='%230a0a0a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true"></span>
+    Flipper<span class="mono">Hub</span>
+  </a>
+  <nav class="nav">
+    <a href="#library">Library</a>
+    <a href="#device">Device</a>
+  </nav>
+  <button class="btn btn-primary" id="connectTop">
+    <span class="led" id="ledTop"></span>
+    <span id="connectLabel">Connect</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow"><span></span>Flipper Zero app manager</p>
+    <h1>Your apps.<br><em>One place.</em></h1>
+    <p class="lede">Drop your <code>.fap</code> files in. Update them in one click. Manage the SD card from the browser.</p>
+    <div class="row">
+      <button class="btn btn-primary btn-lg" id="heroAdd">Add apps</button>
+      <button class="btn btn-lg" id="heroConnect">Connect Flipper</button>
+    </div>
+    <dl class="stats">
+      <div><dt id="statApps">0</dt><dd>apps</dd></div>
+      <div><dt id="statSize">0 KB</dt><dd>stored</dd></div>
+      <div><dt id="statUpdates">0</dt><dd>updates</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" id="library">
+    <header class="panel-head">
+      <h2>Library</h2>
+      <div class="tools">
+        <input id="search" class="field" type="search" placeholder="Search" aria-label="Search apps" autocomplete="off">
+        <button class="btn btn-sm" id="libAdd">Add .fap</button>
+      </div>
+    </header>
+
+    <div class="drop" id="drop">
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">
+        <div class="empty-icon" aria-hidden="true"></div>
+        <p>Drop <code>.fap</code> files here</p>
+        <p class="hint">They stay in this browser. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="device">
+    <header class="panel-head">
+      <h2>Device</h2>
+      <div class="tools">
+        <button class="btn btn-sm" id="refreshBtn" disabled>Refresh</button>
+      </div>
+    </header>
+
+    <div class="device-bar">
+      <span class="led" id="led"></span>
+      <span id="deviceStatus">Not connected</span>
+      <span class="spacer"></span>
+      <span class="mono dim" id="deviceInfo"></span>
+    </div>
+
+    <div class="browser">
+      <div class="crumb" id="crumb">/ext/apps</div>
+      <ul class="files" id="files"></ul>
+      <p class="hint" id="deviceHint">Connect with a USB cable, unlock the Flipper, then press Connect. Chrome or Edge on a computer.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>FlipperHub</span>
+  <span class="dim">Runs in your browser. No account, no server.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".fap" multiple hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
